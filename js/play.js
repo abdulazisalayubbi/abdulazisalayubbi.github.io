@@ -5,7 +5,7 @@
    - a livelier mascot: eyes that follow the pointer, speech bubbles
    - a dart that rides the Journey timeline as you scroll
    - click-to-copy on the email, with confetti
-   The copy lives in index.html (data-say, data-story); this file is behaviour only. */
+   The copy lives in index.html (data-say, data-story). This file is behaviour only. */
 (function () {
   'use strict';
 
@@ -390,7 +390,7 @@
     layout();
   }
 
-  // ── Contact: clicking the email copies it; the bird celebrates.
+  // ── Contact: clicking the email copies it and the bird celebrates.
   //    Modified clicks (and any copy failure) still open the mail app.
   var mail = document.getElementById('copy-email');
   if (mail) {

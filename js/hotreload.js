@@ -1,7 +1,7 @@
 /* Live main.dart: the underlined values in the hero's code card are buttons.
-   Tapping one cycles it, then the page "hot reloads" — a ⚡ flash, a console
+   Tapping one cycles it, then the page "hot reloads": a ⚡ flash, a console
    toast, and the edit really applies (role line, colour palette, dark mode).
-   Edits last for the session; the inline script in <head> re-applies the
+   Edits last for the session. The inline script in <head> re-applies the
    palette and dark mode before first paint so a refresh doesn't flicker. */
 (function () {
   'use strict';

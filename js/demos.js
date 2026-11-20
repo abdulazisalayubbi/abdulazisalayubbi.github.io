@@ -1,10 +1,10 @@
 /* Playable phone demos. The "play" chips under the MedRoyale and Kalorize
    phones, and on the publication card, open a dialog with a big phone running
    a tiny toy version of the app:
-     quiz — a 3-question 1v1 match against the bird mascot
-     kal  — answer three questions, get a menu for pagi / siang / malam,
+     quiz:  a 3-question 1v1 match against the bird mascot
+     kal:   answer three questions, get a menu for pagi / siang / malam,
             and tap each meal to fill the calorie ring
-     rank — a 5,000-player leaderboard in pages of 100: a binary search finds
+     rank:  a 5,000-player leaderboard in pages of 100: a binary search finds
             the page with your rank, and other pages load only when scrolled to
    Each demo is a mount(screen) function that returns { stop } for cleanup. */
 (function () {
@@ -77,7 +77,7 @@
   var LIMIT = 12000;     // ms to answer
   var BIRD_SKILL = 0.6;  // chance the bird answers correctly
   var FOE = 'Birdie';
-  // The first answer is the correct one; answers are shuffled when shown.
+  // The first answer is the correct one. Answers are shuffled when shown.
   var QUESTIONS = [
     { q: 'Which chamber of the heart pumps blood out to the body?', a: ['Left ventricle', 'Right ventricle', 'Left atrium', 'Right atrium'] },
     { q: 'A lack of which vitamin causes scurvy?', a: ['Vitamin C', 'Vitamin A', 'Vitamin D', 'Vitamin B12'] },
@@ -280,7 +280,7 @@
 
         var mine = youPick === null ? 'Time’s up! It was ' + correct + '.'
           : youRight ? 'Correct! +' + youGain + '.'
-          : 'Not quite — it’s ' + correct + '.';
+          : 'Not quite, it’s ' + correct + '.';
         var theirs = !birdDone ? FOE + ' ran out of time too.'
           : birdRight ? FOE + ' got it, +' + birdGain + '.'
           : FOE + ' missed it.';
@@ -557,7 +557,7 @@
     var scrollRaf = 0;
     var pages = Math.ceil(PLAYERS / PER_PAGE);
     var myPage = Math.ceil(MY_RANK / PER_PAGE);
-    var first = 0;     // loaded pages run from first to last; the rest are not in the DOM
+    var first = 0;     // loaded pages run from first to last. The rest are not in the DOM
     var last = 0;
     var meRow = null;  // my row, while its page is loaded
     var atMe = false;  // is my row on screen?
@@ -673,7 +673,7 @@
 
     // Binary search over the pages: halve the range until the page holding my rank turns up.
     // Each page it checks on the way is loaded on its own and scrolled through, towards where the
-    // search goes next; the page that holds my rank opens straight at my row.
+    // search goes next. The page that holds my rank opens straight at my row.
     function search() {
       var lo = 1;
       var hi = pages;
@@ -709,7 +709,7 @@
       });
       busy = false;
       sync();
-      status.textContent = 'You’re #' + fmt(MY_RANK) + '. Found in ' + lookups + ' lookups; 1 of ' + pages + ' pages loaded.';
+      status.textContent = 'You’re #' + fmt(MY_RANK) + '. Found in ' + lookups + ' lookups, 1 of ' + pages + ' pages loaded.';
       if (meRow) replay(meRow, 'found');
     }
 

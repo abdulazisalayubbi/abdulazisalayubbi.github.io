@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   Abdul Azis Al Ayubbi — portfolio
+   Abdul Azis Al Ayubbi: portfolio
    Theme: Flutter & Dart blues, soft and toy-like.
    ───────────────────────────────────────────────────────────── */
 
@@ -184,7 +184,7 @@ svg { display: block; }
 .btn.ghost:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--line); border-color: var(--sky); }
 .btn.ghost:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--line); }
 
-/* scroll reveal — only hides content when JS is running */
+/* scroll reveal: only hides content when JS is running */
 .js .reveal { opacity: 0; }
 .js .reveal.in { opacity: 1; animation: rise .75s var(--ease) var(--d, 0s) backwards; }
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
@@ -342,7 +342,7 @@ svg { display: block; }
 @keyframes flap { 0%, 100% { transform: rotate(-72deg); } 50% { transform: rotate(-112deg); } }
 .hero-bird { position: absolute; width: 30%; aspect-ratio: 1; left: -3%; bottom: 3%; pointer-events: none; }
 /* CV button: the mascot's perch on desktop (its feet land on the pill's top edge, and the pill
-   shares a row with the stage hint); in the CTA row on mobile (see the 860px breakpoint) */
+   shares a row with the stage hint), and in the CTA row on mobile (see the 860px breakpoint) */
 .stage-cv { position: absolute; left: -3%; width: 30%; top: 94.5%; display: flex; justify-content: center; }
 .stage-cv .btn { white-space: nowrap; }
 /* the perch is a wooden plank: grain lines, one knot, and a darker edge where .btn has its shadow */
@@ -371,6 +371,9 @@ svg { display: block; }
 .chips li { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-display); font-weight: 500; font-size: .95rem; color: var(--accent-ink); background: var(--cloud); border: 2px solid var(--line); border-radius: 999px; padding: 4px 14px; transition: transform .2s var(--ease), background .2s; }
 .chips li:hover { transform: translateY(-3px) rotate(-2deg); background: var(--mist); }
 .chips svg { width: 16px; height: 16px; }
+/* a skill chip that links out: the link fills the pill, so the whole chip is the click target */
+.chips li:has(> a) { padding: 0; }
+.chips a { display: inline-flex; align-items: center; gap: 7px; padding: 4px 14px; border-radius: 999px; text-decoration: none; }
 
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .stat {
@@ -427,6 +430,7 @@ svg { display: block; }
 .now-line { font-family: var(--font-display); font-weight: 500; color: var(--ink); margin-bottom: 12px; }
 .chips.stack { margin-top: 16px; gap: 6px; }
 .chips.stack li { font-size: .82rem; padding: 2px 11px; }
+.chips.stack a { padding: 2px 11px; }
 .chips.certs { margin-top: 0; }
 .chips.certs li { background: var(--surface); font-size: .92rem; padding: 6px 16px; }
 .edu .when { margin: -8px 0 14px; }
@@ -466,6 +470,11 @@ svg { display: block; }
 .project-body { padding: 26px 28px 26px 26px; display: flex; flex-direction: column; }
 .project h3 { font-size: 1.6rem; margin-bottom: 8px; }
 .project-body > p:not(.tag):not(.ribbon) { font-size: .98rem; }
+/* an outbound link under the description, sized like the publication card's */
+.project-body .btn { align-self: flex-start; margin: 16px 0 6px; font-size: .95rem; padding: 9px 20px; }
+/* two or more links sit side by side and wrap. The row gap clears each button's drop shadow */
+.project-links { display: flex; flex-wrap: wrap; gap: 14px 10px; margin: 16px 0 6px; }
+.project-links .btn { margin: 0; white-space: nowrap; }
 .ribbon {
   margin-top: auto; padding-top: 16px;
   display: flex; align-items: flex-start; gap: 9px;
@@ -619,7 +628,7 @@ html.intro-on, html.intro-out { overflow: hidden; }
 
 /* Winning exit: the bird hops to the splash's left edge, then grows as it
    walks the splash across and off the right side, uncovering the page
-   (js/intro.js; keep the duration in step with CARRY_MS there, and both sets
+   (js/intro.js: keep the duration in step with CARRY_MS there, and both sets
    of keyframes in step with each other so the bird stays on the edge) */
 .intro.carry { box-shadow: -18px 0 44px rgba(11, 42, 74, .22); animation: intro-carry 1.6s forwards; }
 @keyframes intro-carry {
@@ -1194,7 +1203,7 @@ html:has(.demo[open]) { overflow: hidden; }
 }
 @keyframes pin-in-sm { from { transform: translate(10px, -34px); opacity: 0; } }
 @media (max-width: 560px) {
-  /* no room for the icon beside a full email address; the "tap to copy" label carries it */
+  /* no room for the icon beside a full email address, so the "tap to copy" label carries it */
   .js .contact-list .copy-ic { display: none; }
 }
 

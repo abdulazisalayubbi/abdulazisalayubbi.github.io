@@ -1,4 +1,4 @@
-/* Intro splash: a one-button darts game. A crosshair sweeps over the board;
+/* Intro splash: a one-button darts game. A crosshair sweeps over the board,
    every dart that lands adds to a "build" bar (the nearer the bullseye, the
    more it adds) and at 100% the bird carries the splash off sideways, like a
    page being swapped for the next one.
@@ -30,7 +30,7 @@
   // Board geometry, in the SVG's 240-unit viewBox
   var CX = 120, CY = 120;
   var REACH = 96;      // how far from the centre the crosshair swings
-  var SWEEP = 1.7;     // in/out speed, rad/s — it crosses the bullseye every ~1.8s
+  var SWEEP = 1.7;     // in/out speed, rad/s, it crosses the bullseye every ~1.8s
   var TURN = 0.6;      // how fast the sweep line itself rotates, rad/s
   var COOLDOWN = 380;  // ms between throws
   var CARRY_MS = 1600; // length of the intro-carry animation in style.css
@@ -166,7 +166,7 @@
     updateHud();
     restartAnimation(board, 'hit');
     restartAnimation(bird, 'cheer');
-    if (window.sfx) window.sfx.dart(calm ? 0 : 185, zone.bull || progress >= 100); // lands 62% into intro-thunk; sparkles on a bullseye or the winning dart
+    if (window.sfx) window.sfx.dart(calm ? 0 : 185, zone.bull || progress >= 100); // lands 62% into intro-thunk. Sparkles on a bullseye or the winning dart
 
     if (progress >= 100) win();
   }
@@ -181,7 +181,7 @@
   }
 
   // ── Leaving. After a win the bird takes the splash by its edge and carries
-  //    it off to the side; on Skip an iris opens from the bullseye instead.
+  //    it off to the side. On Skip an iris opens from the bullseye instead.
   function setMask(value) {
     intro.style.webkitMaskImage = value;
     intro.style.maskImage = value;
@@ -288,7 +288,7 @@
     stage.focus({ preventScroll: true });
   }
 
-  // ── Input: any tap or click on the splash throws; Space/Enter too
+  // ── Input: any tap or click on the splash throws, Space/Enter too
   intro.addEventListener('pointerdown', function (e) {
     if (e.button || e.target.closest('.intro-skip')) return;
     throwDart();
