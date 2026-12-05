@@ -191,12 +191,33 @@
       el.setAttribute('data-dbg', name + ' ' + el.offsetWidth.toFixed(1) + ' × ' + el.offsetHeight.toFixed(1));
     });
   }
+  // The mascot that is most in view, if any
+  function birdInView() {
+    var best = null;
+    var bestSeen = 0;
+    birds.forEach(function (bird) {
+      var slot = bird.closest('.bird-slot');
+      if (!slot) return;
+      var r = slot.getBoundingClientRect();
+      var seenW = Math.min(r.right, root.clientWidth) - Math.max(r.left, 0);
+      var seenH = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      var seen = seenW > 0 && seenH > 0 ? seenW * seenH : 0;
+      if (seen > bestSeen) { best = slot; bestSeen = seen; }
+    });
+    return best;
+  }
   function setDebug(on) {
     debugOn = on;
     if (on) measure();
     root.classList.toggle('debug-paint', on);
     if (ribbon) ribbon.setAttribute('aria-pressed', String(on));
     toast('debugPaintSizeEnabled = ' + on + ';');
+    var line = ribbon && ribbon.getAttribute(on ? 'data-say-on' : 'data-say-off');
+    var slot = line && birdInView();
+    if (slot) {
+      say(slot, line);
+      restart(slot, 'hop');
+    }
   }
   if (ribbon) {
     ribbon.addEventListener('click', function () { setDebug(!debugOn); });
