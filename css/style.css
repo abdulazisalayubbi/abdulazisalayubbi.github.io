@@ -148,7 +148,7 @@ svg { display: block; }
   font-family: var(--font-mono);
   font-size: .82rem;
   font-weight: 700;
-  color: var(--link);
+  color: var(--accent-ink); /* --link on --mist is 4.2:1, under the 4.5:1 small-text minimum */
   background: var(--mist);
   padding: 5px 14px;
   border-radius: 999px;

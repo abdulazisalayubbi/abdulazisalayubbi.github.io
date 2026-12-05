@@ -128,7 +128,11 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- Fonts load without blocking first paint (display=swap shows system fonts until they arrive) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Decide before first paint whether the intro mini-game should cover the page.
@@ -971,14 +975,14 @@
 <!-- Flutter-style debug banner: toggles "debug paint" (js/play.js) -->
 <button class="debug-ribbon" id="debug-ribbon" type="button" aria-pressed="false" aria-label="Debug: toggle debug paint" title="Toggle debug paint (or press P)"><span>DEBUG</span></button>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="js/dart3d.js"></script>
-<script src="js/main.js"></script>
-<script src="js/sfx.js"></script>
-<script src="js/play.js"></script>
-<script src="js/intro.js"></script>
-<script src="js/hotreload.js"></script>
-<script src="js/demos.js"></script>
-<script src="js/cv.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+<script src="js/dart3d.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/sfx.js" defer></script>
+<script src="js/play.js" defer></script>
+<script src="js/intro.js" defer></script>
+<script src="js/hotreload.js" defer></script>
+<script src="js/demos.js" defer></script>
+<script src="js/cv.js" defer></script>
 </body>
 </html>
