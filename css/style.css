@@ -1189,6 +1189,18 @@ html:has(.demo[open]) { overflow: hidden; }
 }
 .debug-paint .contact-card::after { left: 44px; }
 
+/* performance overlay, as Flutter draws it with showPerformanceOverlay (js/play.js) */
+.perf-overlay {
+  display: none; position: fixed; z-index: 58; left: 16px; bottom: 16px;
+  width: min(320px, calc(100vw - 120px)); /* clear of the DEBUG ribbon in the bottom-end corner on smaller screens */
+  border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  pointer-events: none;
+}
+.perf-on .perf-overlay { display: block; }
+.intro-on .perf-overlay { visibility: hidden; }
+.perf-overlay canvas { display: block; width: 100%; height: 46px; }
+.perf-overlay canvas + canvas { margin-top: 1px; }
+
 @media (max-width: 1279px) {
   /* the nav pill reaches the top corner here, so the banner moves to the bottom-end corner */
   .debug-ribbon { top: auto; bottom: 0; }

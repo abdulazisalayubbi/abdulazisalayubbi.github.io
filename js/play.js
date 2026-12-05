@@ -1,5 +1,6 @@
 /* Playful extras layered on top of main.js:
-   - a Flutter-style DEBUG ribbon that toggles "debug paint"
+   - a Flutter-style DEBUG ribbon that toggles "debug paint" and the
+     performance overlay (Shift+P toggles the overlay alone)
    - the Awards dartboard, which picks one award and tells its story
      (after that, clicking any other award card tells that one's story)
    - a livelier mascot: eyes that follow the pointer, speech bubbles
@@ -208,6 +209,7 @@
   }
   function setDebug(on) {
     debugOn = on;
+    setPerf(on);
     if (on) measure();
     root.classList.toggle('debug-paint', on);
     if (ribbon) ribbon.setAttribute('aria-pressed', String(on));
@@ -221,20 +223,144 @@
   }
   if (ribbon) {
     ribbon.addEventListener('click', function () { setDebug(!debugOn); });
-    // "p" is the key that toggles debug paint in a `flutter run` session
+    // As in a `flutter run` session: "p" toggles debug paint, "P" the performance overlay
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'p' && e.key !== 'P') return;
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       if (root.classList.contains('intro-on')) return;
       var t = e.target;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      setDebug(!debugOn);
+      if (e.shiftKey) {
+        setPerf(!perfOn);
+        toast('showPerformanceOverlay = ' + perfOn + ';');
+      } else {
+        setDebug(!debugOn);
+      }
     });
     window.addEventListener('resize', function () {
       if (!debugOn || measureQueued) return;
       measureQueued = true;
       requestAnimationFrame(measure);
     });
+  }
+
+  // ── Performance overlay: two bar graphs, the way Flutter draws them with
+  //    showPerformanceOverlay, in a small panel in the bottom-start corner so
+  //    they never cover the nav. "Frame" is the time between
+  //    frames; "UI" is the time this page's own requestAnimationFrame
+  //    callbacks (the 3D logo, the mascots, the demos) took in that frame.
+  //    Nothing is measured until the overlay is first switched on.
+  var SAMPLES = 120;
+  var perfOn = false;
+  var perf = null;
+  var uiTime = 0;
+
+  function buildPerf() {
+    var nativeRaf = window.requestAnimationFrame.bind(window);
+    // Time every frame callback the rest of the page asks for. The loops ask
+    // again each frame, so ones already running are picked up on their next frame.
+    window.requestAnimationFrame = function (cb) {
+      return nativeRaf(function (now) {
+        var t0 = performance.now();
+        try { cb(now); } finally { uiTime += performance.now() - t0; }
+      });
+    };
+    var box = document.createElement('div');
+    box.className = 'perf-overlay';
+    box.setAttribute('aria-hidden', 'true');
+    var graphs = ['Frame', 'UI'].map(function (name) {
+      var canvas = document.createElement('canvas');
+      box.appendChild(canvas);
+      return { name: name, canvas: canvas, ctx: canvas.getContext('2d'), data: [] };
+    });
+    document.body.appendChild(box);
+    return { raf: nativeRaf, graphs: graphs, last: 0, id: 0, budget: 1000 / 60, count: 0 };
+  }
+
+  function push(list, v) {
+    list.push(v);
+    if (list.length > SAMPLES) list.shift();
+  }
+
+  // The display's frame budget: the shorter frames are the ones that made vsync
+  function estimateBudget(deltas) {
+    if (deltas.length < 20) return perf.budget;
+    var sorted = deltas.slice().sort(function (a, b) { return a - b; });
+    return Math.max(4, Math.min(1000 / 30, sorted[Math.floor(sorted.length * 0.1)]));
+  }
+
+  function drawGraph(g, budget, warn) {
+    var canvas = g.canvas;
+    var ctx = g.ctx;
+    var dpr = window.devicePixelRatio || 1;
+    var w = canvas.clientWidth;
+    var h = canvas.clientHeight;
+    if (!w || !h) return;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255, 255, 255, .82)';
+    ctx.fillRect(0, 0, w, h);
+
+    var data = g.data;
+    var sum = 0;
+    var top = 0;
+    data.forEach(function (v) { sum += v; if (v > top) top = v; });
+    // the bars stay under the label strip, and a frame on budget fills a third of the plot
+    var plot = h - 18;
+    var max = Math.min(budget * 6, Math.max(budget * 3, top));
+    var bw = w / SAMPLES;
+    var x0 = w - data.length * bw;
+    data.forEach(function (v, i) {
+      var bh = Math.min(v, max) / max * plot;
+      ctx.fillStyle = v > warn ? '#F44336' : '#4CAF50';
+      ctx.fillRect(x0 + i * bw, h - bh, bw + 0.5, bh);
+    });
+
+    // a line for every frame budget, as in Flutter's overlay
+    ctx.fillStyle = 'rgba(0, 0, 0, .35)';
+    for (var k = budget; k < max; k += budget) ctx.fillRect(0, Math.round(h - k / max * plot), w, 1);
+
+    var avg = data.length ? sum / data.length : 0;
+    var text = g.name + ' ' + avg.toFixed(1) + ' ms/frame · max ' + top.toFixed(1);
+    if (g.name === 'Frame' && avg) text += ' · ' + Math.round(1000 / avg) + ' fps';
+    ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillStyle = '#000';
+    ctx.fillText(text, 7, 13);
+  }
+
+  function perfTick(now) {
+    if (!perfOn) return;
+    var frame = perf.graphs[0];
+    var ui = perf.graphs[1];
+    var dt = now - perf.last;
+    if (perf.last && dt < 1000) { // a hidden tab pauses frames: skip the gap
+      push(frame.data, dt);
+      push(ui.data, uiTime);
+    }
+    uiTime = 0;
+    perf.last = now;
+    if (++perf.count % 30 === 0) perf.budget = estimateBudget(frame.data);
+    drawGraph(frame, perf.budget, perf.budget * 1.5); // red: a frame was dropped
+    drawGraph(ui, perf.budget, perf.budget);          // red: work alone outran the frame
+    perf.id = perf.raf(perfTick);
+  }
+
+  function setPerf(on) {
+    if (on === perfOn) return;
+    perfOn = on;
+    if (on) {
+      if (!perf) perf = buildPerf();
+      perf.last = 0;
+      uiTime = 0;
+      perf.id = perf.raf(perfTick);
+    } else if (perf) {
+      cancelAnimationFrame(perf.id);
+    }
+    root.classList.toggle('perf-on', on);
   }
 
   // ── Awards: the dartboard picks one award and tells its story
