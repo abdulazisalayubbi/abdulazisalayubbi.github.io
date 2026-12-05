@@ -1008,6 +1008,9 @@ html:has(.demo[open]) { overflow: hidden; }
 .pose-suit :is(.wing-l, .wing-r) ellipse { fill: #163E66; }
 [data-dark] .acc-suit .suit-coat, [data-dark] .pose-suit :is(.wing-l, .wing-r) ellipse { fill: #3C5F8A; }
 [data-dark] .acc-suit .suit-lapel { fill: #55789F; }
+/* debug paint: every bird but the suited CV one turns detective */
+.debug-paint .bird-slot:not(.cv-bird) .acc { display: none; }
+.debug-paint .bird-slot:not(.cv-bird) .acc-detective { display: inline; }
 .bird .pupils { transform: translate(var(--px, 0px), var(--py, 0px)); transition: transform .12s ease-out; }
 /* only the bird's painted shape takes clicks, so its square box never blocks what is behind it */
 .talks { pointer-events: none; -webkit-tap-highlight-color: transparent; }
